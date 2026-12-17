@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -20,6 +20,7 @@ import { currencyMap } from '../data-structures/currency-codes';
     selector: 'app-set-budget-page',
     imports: [NavBarComponent, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatCheckboxModule, MatIcon],
     templateUrl: './set-budget-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./set-budget-page.component.scss', '../form.component.scss']
 })
 export class SetBudgetPageComponent {

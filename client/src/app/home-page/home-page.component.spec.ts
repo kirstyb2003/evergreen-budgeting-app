@@ -10,7 +10,7 @@ import { BudgetTableComponent } from "../budget-table/budget-table.component";
 import { NetIncomeTableComponent } from "../net-income-table/net-income-table.component";
 import { SavingsAreaComponent } from "../savings-area/savings-area.component";
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { By } from '@angular/platform-browser';
 
@@ -37,7 +37,7 @@ describe('HomePageComponent', () => {
       providers: [
         { provide: AuthenticationService, useValue: authServiceMock },
         provideRouter([]),
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting() 
       ],
       schemas: [NO_ERRORS_SCHEMA]

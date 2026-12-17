@@ -27,6 +27,7 @@ type SAVINGS_GOAL_STRUCTURE = {
     selector: 'app-display-savings-goals',
     imports: [CdkDropList, CdkDrag, MatButtonModule, RouterLink, MatIcon, MatDialogModule, MatProgressBarModule],
     templateUrl: './display-savings-goals.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './display-savings-goals.component.scss'
 })
 export class DisplaySavingsGoalsComponent implements OnInit {

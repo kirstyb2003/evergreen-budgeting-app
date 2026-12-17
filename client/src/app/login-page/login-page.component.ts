@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -14,6 +14,7 @@ import { AuthenticationService } from '../services/authentication.service';
     selector: 'app-login-page',
     imports: [NavBarComponent, ReactiveFormsModule, RouterLink, MatError, MatButtonModule, MatFormFieldModule, MatInputModule],
     templateUrl: './login-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['../form.component.scss']
 })
 export class LoginPageComponent implements OnInit {

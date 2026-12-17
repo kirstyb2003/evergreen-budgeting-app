@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { formatMoney } from '../transaction-table/transaction-table.component';
 import { CurrencyPipe, NgClass } from '@angular/common';
 
@@ -6,6 +6,7 @@ import { CurrencyPipe, NgClass } from '@angular/common';
     selector: 'app-watering-can',
     imports: [CurrencyPipe, NgClass],
     templateUrl: './watering-can.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './watering-can.component.scss'
 })
 export class WateringCanComponent {

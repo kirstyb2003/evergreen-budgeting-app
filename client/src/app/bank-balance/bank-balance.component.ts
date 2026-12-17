@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { currencyMap } from '../data-structures/currency-codes';
 import { AuthenticationService } from '../services/authentication.service';
 import { QueryService } from '../services/query.service';
@@ -17,6 +17,7 @@ let cellHeaderMap = new Map<string, string>([
   selector: 'app-bank-balance',
   imports: [CurrencyPipe, NgStyle],
   templateUrl: './bank-balance.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './bank-balance.component.scss'
 })
 export class BankBalanceComponent implements OnInit, OnChanges {

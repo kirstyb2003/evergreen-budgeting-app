@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { AbstractControl, AsyncValidatorFn, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 
@@ -76,6 +76,7 @@ export function uniqueValue(field: string, httpConnect: AuthenticationService): 
     selector: 'app-register-page',
     imports: [NavBarComponent, ReactiveFormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatCheckboxModule],
     templateUrl: './register-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['../form.component.scss']
 })
 export class RegisterPageComponent implements OnInit{

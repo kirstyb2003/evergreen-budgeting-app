@@ -7,7 +7,7 @@ import { QueryService } from '../services/query.service';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import moment from 'moment';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -54,7 +54,7 @@ describe('SetSavingsGoalPageComponent', () => {
         { provide: MatSnackBar, useValue: snackBarMock },
         { provide: ActivatedRoute, useValue: activatedRouteMock },
         provideRouter([]),
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
       ]
     }).compileComponents();

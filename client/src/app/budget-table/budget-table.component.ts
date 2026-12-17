@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
 import type { ColDef, GridApi, GridOptions, GridReadyEvent } from 'ag-grid-community';
 import { AllCommunityModule, ModuleRegistry, themeAlpine } from 'ag-grid-community';
@@ -25,6 +25,7 @@ type ROW_DATA_STRUCTURE = {
     selector: 'app-budget-table',
     imports: [AgGridAngular, RouterLink, MatIconModule, MatButtonModule, MatMenuModule, MatTooltip],
     templateUrl: './budget-table.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './budget-table.component.scss'
 })
 export class BudgetTableComponent implements OnInit {

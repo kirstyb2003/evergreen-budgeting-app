@@ -6,7 +6,7 @@ import { SetBudgetPageComponent } from './set-budget-page.component';
 import { AuthenticationService } from '../services/authentication.service';
 import { QueryService } from '../services/query.service';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -37,7 +37,7 @@ describe('SetBudgetPageComponent', () => {
         { provide: QueryService, useValue: mockQueryService },
         { provide: MatSnackBar, useValue: snackBarMock },
         provideRouter([]),
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ]
     }).compileComponents();

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { AuthenticationService } from '../services/authentication.service';
@@ -13,6 +13,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-transaction-display-page',
     imports: [NavBarComponent, BankBalanceComponent, TransactionTableComponent, DisplaySavingsGoalsComponent, MatButtonModule, RouterLink],
     templateUrl: './transaction-display-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './transaction-display-page.component.scss'
 })
 export class TransactionDisplayPageComponent implements OnInit {

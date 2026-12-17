@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { BankBalanceComponent } from "../bank-balance/bank-balance.component";
 
@@ -27,6 +27,7 @@ type ROW_DATA_STRUCTURE = {
     selector: 'app-budget-page',
     imports: [NavBarComponent, BankBalanceComponent, WateringCanComponent, RouterLink, MatButtonModule],
     templateUrl: './budget-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './budget-page.component.scss'
 })
 export class BudgetPageComponent {

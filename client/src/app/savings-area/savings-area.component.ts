@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { catchError, map, Observable, of } from 'rxjs';
 import { QueryService } from '../services/query.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -12,6 +12,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
     selector: 'app-savings-area',
     imports: [MatButtonModule, RouterLink, MatIcon, MatProgressBarModule, MatTooltipModule],
     templateUrl: './savings-area.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './savings-area.component.scss'
 })
 

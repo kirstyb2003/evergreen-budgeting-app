@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
@@ -10,6 +10,7 @@ import { AuthenticationService } from '../services/authentication.service';
     selector: 'app-nav-bar',
     imports: [RouterLink, MatButtonModule, MatMenuModule, MatIconModule, RouterLinkActive],
     templateUrl: './nav-bar.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './nav-bar.component.scss'
 })
 export class NavBarComponent {

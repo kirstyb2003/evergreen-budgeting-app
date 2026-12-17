@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -15,6 +15,7 @@ export type time_period = "weekly" | "monthly" | "yearly";
     selector: 'app-reports-page',
     imports: [NavBarComponent, ReactiveFormsModule, MatFormFieldModule, MatSelectModule, PieChartComponent, LineGraphComponent, BarChartComponent],
     templateUrl: './reports-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './reports-page.component.scss'
 })
 export class ReportsPageComponent implements OnInit {

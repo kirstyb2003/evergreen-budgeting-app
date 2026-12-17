@@ -17,6 +17,7 @@ import { formatDate } from '../transaction-table/transaction-table.component';
     selector: 'app-table-action',
     imports: [MatButtonModule, MatIcon, RouterLink, MatDialogModule],
     templateUrl: './table-action.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './table-action.component.scss'
 })
 export class TableActionComponent implements ICellRendererAngularComp {

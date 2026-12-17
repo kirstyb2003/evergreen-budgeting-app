@@ -7,7 +7,7 @@ import { TransactionTableComponent } from '../transaction-table/transaction-tabl
 import { DisplaySavingsGoalsComponent } from '../display-savings-goals/display-savings-goals.component';
 import { MatButtonModule } from '@angular/material/button';
 import { By } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('TransactionDisplayPageComponent', () => {
@@ -26,7 +26,7 @@ describe('TransactionDisplayPageComponent', () => {
       providers: [
         { provide: AuthenticationService, useValue: authServiceMock },
         provideRouter([]),
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
       ],
     }).compileComponents();

@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { QueryService } from './query.service';
 import { AuthenticationService } from './authentication.service';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 describe('QueryService', () => {
   let service: QueryService;
@@ -19,7 +19,7 @@ describe('QueryService', () => {
       providers: [
         QueryService,
         { provide: AuthenticationService, useValue: mockAuthService },
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ],
     });
@@ -163,7 +163,7 @@ describe('QueryService - Additional Functions', () => {
     TestBed.configureTestingModule({
       providers: [
         QueryService,
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ],
     });
@@ -360,7 +360,7 @@ describe('QueryService - Savings Goal Functions', () => {
     TestBed.configureTestingModule({
       providers: [
         QueryService,
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ],
     });
@@ -410,7 +410,7 @@ describe('QueryService - Transaction Functions', () => {
     TestBed.configureTestingModule({
       providers: [
         QueryService,
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ],
     });
@@ -451,7 +451,7 @@ describe('QueryService - Error Handling', () => {
       providers: [
         QueryService,
         { provide: AuthenticationService, useValue: mockAuthService },
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ],
     });

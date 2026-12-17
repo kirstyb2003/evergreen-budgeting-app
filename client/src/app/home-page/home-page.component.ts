@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { Router } from '@angular/router';
 import { AuthenticationService } from '../services/authentication.service';
@@ -12,6 +12,7 @@ import { SavingsAreaComponent } from "../savings-area/savings-area.component";
     selector: 'app-home-page',
     imports: [NavBarComponent, TransactionTableComponent, BudgetTableComponent, NetIncomeTableComponent, SavingsAreaComponent],
     templateUrl: './home-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './home-page.component.scss'
 })
 export class HomePageComponent implements OnInit {

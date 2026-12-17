@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { AgCartesianChartOptions } from 'ag-charts-community';
 import { QueryService } from '../services/query.service';
 import { AgCharts } from 'ag-charts-angular';
@@ -8,6 +8,7 @@ import { Observable, map, catchError, of } from 'rxjs';
     selector: 'app-line-graph',
     imports: [AgCharts],
     templateUrl: './line-graph.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './line-graph.component.scss'
 })
 export class LineGraphComponent implements OnInit, OnChanges {

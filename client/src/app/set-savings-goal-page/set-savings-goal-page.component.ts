@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from "../nav-bar/nav-bar.component";
 import { AuthenticationService } from '../services/authentication.service';
 
@@ -23,6 +23,7 @@ import moment from 'moment';
     providers: [{ provide: MAT_DATE_LOCALE, useValue: 'en-GB' }, provideMomentDateAdapter()],
     imports: [NavBarComponent, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatDatepickerModule, MatCheckboxModule],
     templateUrl: './set-savings-goal-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['../form.component.scss']
 })
 export class SetSavingsGoalPageComponent {

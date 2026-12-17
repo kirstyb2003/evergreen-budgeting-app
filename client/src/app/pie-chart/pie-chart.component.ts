@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
@@ -18,6 +18,7 @@ var chartTheme: AgChartTheme = {
   selector: 'app-pie-chart',
   imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule, AgCharts],
   templateUrl: './pie-chart.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './pie-chart.component.scss'
 })
 export class PieChartComponent implements OnInit, OnChanges {

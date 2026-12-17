@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { AgCartesianChartOptions, AgChartTheme } from 'ag-charts-community';
 import { QueryService } from '../services/query.service';
 import { AgCharts } from 'ag-charts-angular';
@@ -15,6 +15,7 @@ var chartTheme: AgChartTheme = {
     selector: 'app-bar-chart',
     imports: [AgCharts],
     templateUrl: './bar-chart.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './bar-chart.component.scss'
 })
 export class BarChartComponent implements OnInit, OnChanges {

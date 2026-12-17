@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
 import type { ColDef, GridApi, GridOptions, GridReadyEvent, IDateFilterParams, SortDirection } from 'ag-grid-community';
 import { AllCommunityModule, ModuleRegistry, themeAlpine } from 'ag-grid-community';
@@ -114,6 +114,7 @@ export function reverseFormatMoney(formattedMoney: string, currencySymbol: strin
   selector: 'app-transaction-table',
   imports: [AgGridAngular, RouterLink, MatIconModule, MatButtonModule, MatTooltip],
   templateUrl: './transaction-table.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './transaction-table.component.scss'
 })
 export class TransactionTableComponent implements OnInit, OnChanges {

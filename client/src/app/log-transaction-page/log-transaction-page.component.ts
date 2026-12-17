@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NavBarComponent } from "../nav-bar/nav-bar.component";
 import { AuthenticationService } from '../services/authentication.service';
 
@@ -26,6 +26,7 @@ import { formatDate } from '../transaction-table/transaction-table.component';
     providers: [{ provide: MAT_DATE_LOCALE, useValue: 'en-GB' }, provideMomentDateAdapter()],
     imports: [NavBarComponent, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatDatepickerModule, MatCheckboxModule, MatRadioModule],
     templateUrl: './log-transaction-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['../form.component.scss']
 })
 export class LogTransactionPageComponent {

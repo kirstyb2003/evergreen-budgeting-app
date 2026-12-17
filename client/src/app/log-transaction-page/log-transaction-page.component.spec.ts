@@ -7,7 +7,7 @@ import { Observable, of, throwError } from 'rxjs';
 import { QueryService } from '../services/query.service';
 import { AuthenticationService } from '../services/authentication.service';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -60,7 +60,7 @@ describe('LogTransactionPageComponent', () => {
         { provide: MatSnackBar, useValue: snackBarMock },
         { provide: ActivatedRoute, useValue: routerMock },
         provideRouter([]),
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ]
     }).compileComponents();

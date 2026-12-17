@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BudgetPageComponent } from './budget-page.component';
 import { of, throwError } from 'rxjs';
-import { Component, Input, NO_ERRORS_SCHEMA } from '@angular/core';
+import { Component, Input, NO_ERRORS_SCHEMA, ChangeDetectionStrategy } from '@angular/core';
 import { AuthenticationService } from '../services/authentication.service';
 import { QueryService } from '../services/query.service';
 import { provideRouter } from '@angular/router';
@@ -13,6 +13,7 @@ import { BankBalanceComponent } from '../bank-balance/bank-balance.component';
   selector: 'app-nav-bar',
   imports: [],
   template: '<div></div>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     { provide: NavBarComponent, useValue: MockNavBarComponent }
   ]
@@ -23,6 +24,7 @@ export class MockNavBarComponent { }
   selector: 'app-bank-balance',
   imports: [],
   template: '<div></div>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     { provide: BankBalanceComponent, useValue: MockBankBalanceComponent }
   ]
