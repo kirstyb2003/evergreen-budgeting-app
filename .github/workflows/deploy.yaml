@@ -1,9 +1,10 @@
+
 name: Deploy Angular and Express Apps
 
 on:
   push:
     branches:
-      - master
+      - main
 
 jobs:
   deploy:
@@ -11,32 +12,36 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout the code
+      # Step 1: Checkout code
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      # Step 2: Set up Node.js environment
+      # Step 2: Set up Node.js
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          
-      # Step 3: Deploy Frontend (Firebase)
+
+      # Step 3: Deploy Angular app to Firebase
       - name: Deploy Angular App to Firebase
         working-directory: ./client
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
-          npm install
+          npm ci
           npm run build
-          npm install -g firebase-tools
-          firebase deploy --token ${{ secrets.FIREBASE_TOKEN }}
 
-      # Step 4: Deploy Backend (Vercel)
+          echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+
+          npx firebase-tools@latest deploy \
+            --only hosting \
+            --project evergreen-budgeting-app \
+            --non-interactive
+
+      # Step 4: Deploy Express app to Vercel
       - name: Deploy Express.js App to Vercel
         working-directory: ./server
         run: |
-          npm install
-          npm install -g vercel
-          vercel --prod --yes --token ${{ secrets.VERCEL_TOKEN }}
-      
-            # Debugging Step: Verify Vercel CLI Version
-
+          npm ci
+          npx vercel --prod --yes --token ${{ secrets.VERCEL_TOKEN }}

@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "evergreen-budgeting-app",
     "public": "dist/evergreen-budgeting-app/browser",
     "ignore": [
       "firebase.json",
