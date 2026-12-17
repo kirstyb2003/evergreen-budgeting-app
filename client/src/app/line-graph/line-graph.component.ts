@@ -19,27 +19,29 @@ export class LineGraphComponent implements OnInit, OnChanges {
 
   constructor(private queryService: QueryService) {
     this.options = {
-      axes: [{
-        type: 'category',
-        position: 'bottom',
-        label: {
-          rotation: 0,
+      axes: {
+        x: {
+          type: 'category',
+          position: 'bottom',
+          label: {
+            rotation: 0,
+          },
+          title: {
+            text: ''
+          }
         },
-        title: {
-          text: ''
-        }
-      },
-      {
-        type: 'number',
-        position: 'left',
-        label: {
-          formatter: (params) => {
-            return params.value < 0 ? `-${this.currencySymbol}${Number(-params.value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-              : `${this.currencySymbol}${Number(params.value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        y: {
+          type: 'number',
+          position: 'left',
+          label: {
+            formatter: (params) => {
+              return params.value < 0
+                ? `-${this.currencySymbol}${Number(-params.value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                : `${this.currencySymbol}${Number(params.value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            },
           },
         },
       },
-      ],
       series: [
         {
           type: 'line',
@@ -67,7 +69,8 @@ export class LineGraphComponent implements OnInit, OnChanges {
           marker: {
             size: 5,
           },
-        },]
+        },
+      ]
     };
   }
 
@@ -161,15 +164,16 @@ export class LineGraphComponent implements OnInit, OnChanges {
 
     this.options = {
       ...this.options,
-      axes: this.options.axes!.map((axis) =>
-        axis.position === 'bottom'
-          ? {
-              ...axis,
-              title: { text: xAxisLabel },
-            }
-          : axis
-      ),
-    }
+      axes: {
+        ...this.options.axes,
+        x: {
+          ...this.options.axes!['x'],
+          title: {
+            text: xAxisLabel
+          },
+        },
+      },
+    };
   }
 
 }
