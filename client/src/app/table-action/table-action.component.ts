@@ -7,7 +7,7 @@ import type { ICellRendererAngularComp } from 'ag-grid-angular';
 import type { ICellRendererParams } from 'ag-grid-community';
 import { QueryService } from '../services/query.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { NgIf } from '@angular/common';
+
 import {MatRadioModule} from '@angular/material/radio';
 import { FormsModule, NgModel } from '@angular/forms';
 import { ComponentCommunicationService } from '../services/component-communication.service';
@@ -15,7 +15,7 @@ import { formatDate } from '../transaction-table/transaction-table.component';
 
 @Component({
     selector: 'app-table-action',
-    imports: [MatButtonModule, MatIcon, RouterLink, MatDialogModule, NgIf],
+    imports: [MatButtonModule, MatIcon, RouterLink, MatDialogModule],
     templateUrl: './table-action.component.html',
     styleUrl: './table-action.component.scss'
 })
@@ -89,7 +89,7 @@ export class TableActionComponent implements ICellRendererAngularComp {
     selector: 'dialog-delete-transaction',
     templateUrl: '../display-savings-goals/delete-confirmation-dialog.html',
     styleUrl: '../display-savings-goals/delete-confirmation-dialog.scss',
-    imports: [MatDialogModule, MatButtonModule, NgIf, MatRadioModule, FormsModule],
+    imports: [MatDialogModule, MatButtonModule, MatRadioModule, FormsModule],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DialogDeleteTrans {

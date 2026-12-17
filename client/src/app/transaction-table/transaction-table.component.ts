@@ -5,7 +5,7 @@ import { AllCommunityModule, ModuleRegistry, themeAlpine } from 'ag-grid-communi
 import { catchError, map, Observable, of } from 'rxjs';
 import { QueryService } from '../services/query.service';
 import { TableActionComponent } from '../table-action/table-action.component';
-import { NgIf } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -112,7 +112,7 @@ export function reverseFormatMoney(formattedMoney: string, currencySymbol: strin
 
 @Component({
   selector: 'app-transaction-table',
-  imports: [AgGridAngular, NgIf, RouterLink, MatIconModule, MatButtonModule, MatTooltip],
+  imports: [AgGridAngular, RouterLink, MatIconModule, MatButtonModule, MatTooltip],
   templateUrl: './transaction-table.component.html',
   styleUrl: './transaction-table.component.scss'
 })

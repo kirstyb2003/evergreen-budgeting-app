@@ -6,12 +6,12 @@ import { BankBalanceComponent } from "../bank-balance/bank-balance.component";
 import { TransactionTableComponent } from "../transaction-table/transaction-table.component";
 import { currencyMap } from '../data-structures/currency-codes';
 import { DisplaySavingsGoalsComponent } from "../display-savings-goals/display-savings-goals.component";
-import { NgIf } from '@angular/common';
+
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
     selector: 'app-transaction-display-page',
-    imports: [NavBarComponent, BankBalanceComponent, TransactionTableComponent, DisplaySavingsGoalsComponent, NgIf, MatButtonModule, RouterLink],
+    imports: [NavBarComponent, BankBalanceComponent, TransactionTableComponent, DisplaySavingsGoalsComponent, MatButtonModule, RouterLink],
     templateUrl: './transaction-display-page.component.html',
     styleUrl: './transaction-display-page.component.scss'
 })

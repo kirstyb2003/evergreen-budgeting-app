@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NavBarComponent } from "../nav-bar/nav-bar.component";
 import { AuthenticationService } from '../services/authentication.service';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -24,7 +24,7 @@ import { formatDate } from '../transaction-table/transaction-table.component';
 @Component({
     selector: 'app-log-transaction-page',
     providers: [{ provide: MAT_DATE_LOCALE, useValue: 'en-GB' }, provideMomentDateAdapter()],
-    imports: [NavBarComponent, ReactiveFormsModule, NgIf, NgFor, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatDatepickerModule, MatCheckboxModule, MatRadioModule],
+    imports: [NavBarComponent, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatDatepickerModule, MatCheckboxModule, MatRadioModule],
     templateUrl: './log-transaction-page.component.html',
     styleUrls: ['../form.component.scss']
 })

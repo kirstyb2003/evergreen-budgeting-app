@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { BankBalanceComponent } from "../bank-balance/bank-balance.component";
-import { NgFor } from '@angular/common';
+
 import { WateringCanComponent } from "../watering-can/watering-can.component";
 import { AuthenticationService } from '../services/authentication.service';
 import { currencyMap } from '../data-structures/currency-codes';
@@ -25,7 +25,7 @@ type ROW_DATA_STRUCTURE = {
 
 @Component({
     selector: 'app-budget-page',
-    imports: [NavBarComponent, BankBalanceComponent, NgFor, WateringCanComponent, RouterLink, MatButtonModule],
+    imports: [NavBarComponent, BankBalanceComponent, WateringCanComponent, RouterLink, MatButtonModule],
     templateUrl: './budget-page.component.html',
     styleUrl: './budget-page.component.scss'
 })

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { AbstractControl, AsyncValidatorFn, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { NgFor, NgIf } from '@angular/common';
+
 import { currencyList } from '../data-structures/currency-codes';
 import { Router, RouterLink } from '@angular/router';
 import { AuthenticationService } from '../services/authentication.service';
@@ -74,7 +74,7 @@ export function uniqueValue(field: string, httpConnect: AuthenticationService): 
 
 @Component({
     selector: 'app-register-page',
-    imports: [NavBarComponent, ReactiveFormsModule, NgIf, NgFor, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatCheckboxModule],
+    imports: [NavBarComponent, ReactiveFormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatCheckboxModule],
     templateUrl: './register-page.component.html',
     styleUrls: ['../form.component.scss']
 })

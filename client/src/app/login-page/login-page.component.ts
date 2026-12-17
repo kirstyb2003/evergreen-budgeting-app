@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { NgIf } from '@angular/common';
+
 import { Router, RouterLink } from '@angular/router';
 import { MatError } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,7 +12,7 @@ import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
     selector: 'app-login-page',
-    imports: [NavBarComponent, ReactiveFormsModule, RouterLink, NgIf, MatError, MatButtonModule, MatFormFieldModule, MatInputModule],
+    imports: [NavBarComponent, ReactiveFormsModule, RouterLink, MatError, MatButtonModule, MatFormFieldModule, MatInputModule],
     templateUrl: './login-page.component.html',
     styleUrls: ['../form.component.scss']
 })

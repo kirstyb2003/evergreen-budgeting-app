@@ -1,10 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { formatMoney } from '../transaction-table/transaction-table.component';
-import { CurrencyPipe, NgClass, NgIf } from '@angular/common';
+import { CurrencyPipe, NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-watering-can',
-    imports: [CurrencyPipe, NgClass, NgIf],
+    imports: [CurrencyPipe, NgClass],
     templateUrl: './watering-can.component.html',
     styleUrl: './watering-can.component.scss'
 })

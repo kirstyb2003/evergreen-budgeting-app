@@ -1,11 +1,17 @@
-<button *ngIf="actions !== 'Total:'" mat-icon-button color="warn" type="button" (click)="openDeleteDialog()" aria-label="Remove Item"
+@if (actions !== 'Total:') {
+  <button mat-icon-button color="warn" type="button" (click)="openDeleteDialog()" aria-label="Remove Item"
     class="del-edit-buttons">
     <mat-icon>delete</mat-icon>
-</button>
-<button *ngIf="actions !== 'Total:'" mat-icon-button color="warn" type="button" [routerLink]="['/log-transaction', categoryType, transID]"
+  </button>
+}
+@if (actions !== 'Total:') {
+  <button mat-icon-button color="warn" type="button" [routerLink]="['/log-transaction', categoryType, transID]"
     [queryParams]="{ prev: currentUrl }" aria-label="Edit Item" class="del-edit-buttons">
     <mat-icon>edit</mat-icon>
-</button>
-<div *ngIf="actions === 'Total:'" style="text-align: center;">
+  </button>
+}
+@if (actions === 'Total:') {
+  <div style="text-align: center;">
     <b>Total Amount:</b>
-</div>
+  </div>
+}

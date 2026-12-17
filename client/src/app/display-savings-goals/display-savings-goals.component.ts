@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterLink } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { NgIf } from '@angular/common';
+
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {MatRadioModule} from '@angular/material/radio';
 import { FormsModule } from '@angular/forms';
@@ -25,7 +25,7 @@ type SAVINGS_GOAL_STRUCTURE = {
 
 @Component({
     selector: 'app-display-savings-goals',
-    imports: [CdkDropList, CdkDrag, MatButtonModule, RouterLink, MatIcon, MatDialogModule, NgIf, MatProgressBarModule],
+    imports: [CdkDropList, CdkDrag, MatButtonModule, RouterLink, MatIcon, MatDialogModule, MatProgressBarModule],
     templateUrl: './display-savings-goals.component.html',
     styleUrl: './display-savings-goals.component.scss'
 })
@@ -180,7 +180,7 @@ export class DisplaySavingsGoalsComponent implements OnInit {
     selector: 'dialog-delete-goal',
     templateUrl: 'delete-confirmation-dialog.html',
     styleUrl: 'delete-confirmation-dialog.scss',
-    imports: [MatDialogModule, MatButtonModule, NgIf, MatRadioModule, FormsModule],
+    imports: [MatDialogModule, MatButtonModule, MatRadioModule, FormsModule],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DialogDeleteGoal {

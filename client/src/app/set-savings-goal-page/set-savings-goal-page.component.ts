@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NavBarComponent } from "../nav-bar/nav-bar.component";
 import { AuthenticationService } from '../services/authentication.service';
-import { NgIf } from '@angular/common';
+
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -21,7 +21,7 @@ import moment from 'moment';
 @Component({
     selector: 'app-set-savings-goal-page',
     providers: [{ provide: MAT_DATE_LOCALE, useValue: 'en-GB' }, provideMomentDateAdapter()],
-    imports: [NavBarComponent, ReactiveFormsModule, NgIf, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatDatepickerModule, MatCheckboxModule],
+    imports: [NavBarComponent, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatError, MatDividerModule, MatDatepickerModule, MatCheckboxModule],
     templateUrl: './set-savings-goal-page.component.html',
     styleUrls: ['../form.component.scss']
 })

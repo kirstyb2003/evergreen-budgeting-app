@@ -4,11 +4,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthenticationService } from '../services/authentication.service';
-import { NgIf } from '@angular/common';
+
 
 @Component({
     selector: 'app-nav-bar',
-    imports: [RouterLink, MatButtonModule, MatMenuModule, MatIconModule, RouterLinkActive, NgIf],
+    imports: [RouterLink, MatButtonModule, MatMenuModule, MatIconModule, RouterLinkActive],
     templateUrl: './nav-bar.component.html',
     styleUrl: './nav-bar.component.scss'
 })
