@@ -24,6 +24,7 @@
     "@angular/router": "^21.2.27",
     "@angular/service-worker": "^21.2.27",
     "ag-charts": "^0.0.1",
+    "ag-charts-angular": "^15.0.0",
     "ag-grid-angular": "^33.0.3",
     "axios": "^1.7.7",
     "bcrypt": "^5.1.1",
