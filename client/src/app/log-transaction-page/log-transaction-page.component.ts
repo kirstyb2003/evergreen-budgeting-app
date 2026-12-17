@@ -16,7 +16,7 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { provideMomentDateAdapter } from '@angular/material-moment-adapter';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import 'moment/locale/en-gb';
+import 'moment/locale/en-gb.js';
 import moment from 'moment';
 import { MatRadioModule } from '@angular/material/radio';
 import { formatDate } from '../transaction-table/transaction-table.component';
